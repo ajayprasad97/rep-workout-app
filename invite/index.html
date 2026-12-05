@@ -291,6 +291,7 @@
   <a href="/">Home</a> &nbsp;·&nbsp;
   <a href="/top.html">Top Exercises</a> &nbsp;·&nbsp;
   <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
+  <a href="/trainer-guide.html">Trainer Guide</a> &nbsp;·&nbsp;
   <a href="/changelog.html">What's New</a> &nbsp;·&nbsp;
   <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
   <a href="/tos.html">Terms of Service</a> &nbsp;·&nbsp;
@@ -309,6 +310,16 @@
         if (el) el.textContent = code.toUpperCase();
         var card = document.getElementById('code-card');
         if (card) card.style.display = '';
+        // Trainer invites (T + 6 characters) have no code field in the app:
+        // the client installs Rep, then opens the trainer's link again.
+        if (/^T[A-Z0-9]{6}$/i.test(code)) {
+          var h1 = document.querySelector('.hero h1');
+          if (h1) h1.textContent = 'Your trainer invited you to Rep';
+          var label = document.querySelector('#code-card .code-label');
+          if (label) label.textContent = 'Trainer invite';
+          var hint = document.querySelector('#code-card .code-hint');
+          if (hint) hint.innerHTML = 'Download the app and sign up, then open your<br>trainer\u2019s link again on this phone to connect';
+        }
       }
     })();
   </script>

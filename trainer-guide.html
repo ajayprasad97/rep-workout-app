@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trainer Guide — Rep: The Workout App</title>
+  <meta name="description" content="How to coach clients on Rep: invite a client, plan their week, see what they logged against the plan, follow a workout live and log sessions for them." />
+  <link rel="canonical" href="https://repworkout.app/trainer-guide" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F7EEDC" />
+  <meta property="og:title" content="Trainer Guide — Rep: The Workout App" />
+  <meta property="og:description" content="How to coach clients on Rep: invite a client, plan their week, see what they logged against the plan, follow a workout live and log sessions for them." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://repworkout.app/trainer-guide" />
+  <meta property="og:site_name" content="Rep — The Workout App" />
+  <meta property="og:image" content="https://repworkout.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rep app — Train smarter. Progress faster." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://repworkout.app/assets/og-image.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Sand & Clay theme ── */
+    :root {
+      --bg:            #F7EEDC;
+      --surface:       #FCF6E9;
+      --surface-alt:   #EDDFC4;
+      --surface-muted: #F1E5CB;
+      --text:          #3E2819;
+      --text-sub:      #735440;
+      --text-muted:    #7A5D44;
+      --text-on-accent:#FFFFFF;
+      --border:        #DFD0B4;
+      --divider:       rgba(62,40,25,0.09);
+      --accent:        #AD5936;
+      --accent-fg:     #FFFFFF;
+      --accent-muted:  rgba(184,96,60,0.14);
+      --accent-text:   #934A2C;
+      --danger-bg:     rgba(185,74,63,0.12);
+      --danger-text:   #8F3528;
+      --info-bg:       rgba(62,40,25,0.06);
+      --warn-bg:       rgba(185,74,63,0.09);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Main layout ── */
+    main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    /* ── Page heading ── */
+    .page-heading {
+      margin-bottom: 1.75rem;
+    }
+    .page-heading h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .page-heading p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* ── Section heading (h2) ── */
+    h2 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      margin-top: 2rem;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Content rows inside cards ── */
+    .content-row {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content-row:last-child { border-bottom: none; }
+    .content-row h3 {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .content-row p,
+    .content-row ul,
+    .content-row ol {
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .content-row ul,
+    .content-row ol {
+      padding-left: 1.1rem;
+      margin-top: 0.3rem;
+    }
+    .content-row li { margin-bottom: 0.25rem; }
+    .content-row li strong { color: var(--text); font-weight: 500; }
+    .content-row a { color: var(--accent-text); text-decoration: none; }
+    .content-row a:hover { text-decoration: underline; }
+    .content-row code {
+      background: var(--surface-alt);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.78rem;
+      color: var(--accent-text);
+      font-family: 'SF Mono', 'Fira Mono', monospace;
+    }
+    .content-row .sub-heading {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin-top: 0.6rem;
+    }
+    .callout.info {
+      background: var(--info-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid #735440;
+    }
+    .callout.note {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+    .callout p { margin: 0; }
+    .callout strong { color: var(--text); font-weight: 500; }
+
+    /* ── Contact box ── */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .contact-row-left strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .contact-row-left p {
+      font-size: 0.81rem;
+      color: var(--text-sub);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    /* ── Trainer guide: steps and screenshots ── */
+    .lede { font-size: 0.88rem; color: var(--text-sub); margin-bottom: 0.9rem; }
+    .toc { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.75rem; }
+    .toc a {
+      display: inline-block; padding: 5px 11px; border-radius: 50px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-sub); font-size: 0.78rem; font-weight: 500; text-decoration: none;
+    }
+    .toc a:hover { color: var(--text); background: var(--surface-muted); }
+    .step { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .step-text { flex: 1; min-width: 0; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.45rem; height: 1.45rem; border-radius: 50%;
+      background: var(--accent-muted); color: var(--accent-text);
+      font-size: 0.72rem; font-weight: 600; margin-right: 0.4rem; vertical-align: 0.05em;
+    }
+    .shot { flex: 0 0 196px; margin: 0; }
+    .shot img {
+      display: block; width: 100%; height: auto;
+      border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(62,40,25,0.10);
+      background: var(--bg);
+    }
+    .shot.wide { flex-basis: 250px; }
+    .shot.wide img { border-radius: 14px; }
+    .shot figcaption { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.45rem; line-height: 1.4; }
+    .pill {
+      display: inline-block; padding: 0 7px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--text); font-size: 0.74rem; font-weight: 500; white-space: nowrap;
+    }
+    .content-row dl { font-size: 0.81rem; color: var(--text-sub); margin-top: 0.4rem; }
+    .content-row dt { color: var(--text); font-weight: 500; margin-top: 0.45rem; }
+    .content-row dd { margin-left: 0; }
+    section[id] { scroll-margin-top: 1rem; }
+    @media (max-width: 600px) {
+      .step { flex-direction: column; }
+      .shot, .shot.wide { flex-basis: auto; width: 100%; max-width: 260px; margin: 0.25rem auto 0; }
+      .shot.wide { max-width: 340px; }
+    }
+
+    /* ── Footer ── */
+
+    @media (max-width: 480px) {
+      .contact-row { flex-direction: column; align-items: flex-start; }
+      main { padding: 1.5rem 1rem 2.5rem; }
+    }
+
+    /* ── Page entrance & cross-page transitions ── */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.28s; }
+    header { view-transition-name: site-header; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    }
+    @keyframes page-enter {
+      from { opacity: 0; transform: translateY(14px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition { navigation: none; }
+    }
+  
+    /* Keyboard focus ring (mouse clicks don't trigger :focus-visible) */
+    :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+  <!-- partial:info-chrome-css -->
+<!-- Generated from partials/info-chrome-css.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<style>
+  /* Shared header, mobile menu, footer and icon styles for the info pages. */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+  }
+  .header-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; flex-shrink: 0; }
+  .header-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+  .site-nav { display: flex; align-items: center; gap: 0.15rem; }
+  .site-nav-link { padding: 6px 11px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-sub); text-decoration: none; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .site-nav-link:hover, .site-nav-link[aria-current="page"] { color: var(--text); background: var(--surface-muted); }
+  .btn-join { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem; padding: 7px 18px; border-radius: 50px; background: var(--accent); color: var(--accent-fg); font-size: 0.82rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: opacity 0.2s; }
+  .btn-join:hover { opacity: 0.85; }
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 6px;
+    margin: -6px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .menu-btn .menu-icon-close, .menu-btn[aria-expanded="true"] .menu-icon-open { display: none; }
+  .menu-btn[aria-expanded="true"] .menu-icon-close { display: block; }
+  @media (max-width: 680px) {
+    .menu-btn { display: flex; }
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 5% 1rem;
+      box-shadow: 0 8px 20px rgba(62,40,25,0.1);
+    }
+    .site-nav.open { display: flex; }
+    .site-nav-link { padding: 10px 12px; }
+    .btn-join { margin: 0.4rem 0 0.2rem; align-self: flex-start; }
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  footer a { color: var(--accent-text); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+</style>
+<!-- /partial:info-chrome-css -->
+</head>
+<body>
+
+  <!-- partial:info-header -->
+<!-- Generated from partials/info-header.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<header>
+  <a href="/" class="header-logo">
+    <img src="/assets/icon.png" alt="" width="32" height="32" style="border-radius:8px;display:block;" />
+    <span class="header-title">Rep</span>
+  </a>
+  <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+    <svg class="icon menu-icon-open" data-icon="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
+    <svg class="icon menu-icon-close" data-icon="x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+  </button>
+  <nav class="site-nav" id="site-nav">
+    <a href="/#features" class="site-nav-link" data-nav="features">Features</a>
+    <a href="/top.html" class="site-nav-link" data-nav="top">Top Exercises</a>
+    <a href="/faq.html" class="site-nav-link" data-nav="faq">FAQ</a>
+    <a href="/privacy.html" class="site-nav-link" data-nav="privacy">Privacy</a>
+    <a class="btn-join" data-store-primary data-store-short href="https://apps.apple.com/us/app/rep-the-workout-app/id6765540272" target="_blank" rel="noopener noreferrer">
+      <span data-store-icon><svg class="icon" data-icon="apple" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></span> Download
+    </a>
+  </nav>
+</header>
+<!-- /partial:info-header -->
+
+  <main>
+    <div class="page-heading">
+      <h1>Trainer Guide</h1>
+      <p>Plan your clients' weeks, see what they actually lifted, and log the sessions you run with them in person, all in Rep.</p>
+    </div>
+
+    <div class="callout note" style="margin:0 0 1.25rem;">
+      <p><strong>Trainer access is in early access.</strong> We turn it on for each trainer account by hand. To get it, email <a href="mailto:rep.app.dev@gmail.com?subject=Rep%20trainer%20access" style="color:var(--accent-text);">rep.app.dev@gmail.com</a> with your Rep @username. You and your clients need Rep 1.3.2 or later.</p>
+    </div>
+
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#invite">Invite a client</a></li>
+      <li><a href="#clients">Your clients</a></li>
+      <li><a href="#plan">Plan the week</a></li>
+      <li><a href="#build">Build a workout</a></li>
+      <li><a href="#client-view">What clients see</a></li>
+      <li><a href="#review">Planned vs. done</a></li>
+      <li><a href="#live">Watch live</a></li>
+      <li><a href="#log">Log a session</a></li>
+      <li><a href="#privacy">Privacy &amp; disconnecting</a></li>
+    </ul>
+
+    <section id="invite">
+      <h2>1 · Invite a client</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">1</span>Send an invite link</h3>
+            <p>Once trainer access is on, a <strong>Clients</strong> row appears on your Profile tab. Open it and tap the invite icon in the top right (or <strong>Invite client</strong> when the list is empty). Rep makes a link like <code>repworkout.app/invite/T7K2Q9M</code> and opens your share sheet, so you can text or DM it.</p>
+            <ul>
+              <li>Each link works for <strong>7 days</strong>. Press and hold the code to copy it.</li>
+              <li>Your client opens the link on their phone. If they don't have Rep yet, they install it, sign up, then tap the link again.</li>
+              <li>They see exactly what you'll be able to see and do. Nothing connects until they tap <strong>Connect</strong>.</li>
+              <li>A client can have one trainer at a time.</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/invite.webp" width="780" height="1688" loading="lazy" alt="Rep's trainer invite screen: Connect with Alex as your trainer? Lists what they will be able to see and do, with Connect and Not now buttons." />
+            <figcaption>What your client sees when they open your link</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="clients">
+      <h2>2 · Your clients</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">2</span>See who needs you first</h3>
+            <p>Profile → <strong>Clients</strong> lists everyone you coach, with the people who need attention at the top. Each row shows how much of this week's plan they've done, and at most one status:</p>
+            <dl>
+              <dt><span class="pill">1 missed</span></dt>
+              <dd>A published day went by without a workout. Days the client chose to skip don't count.</dd>
+              <dt><span class="pill">Needs update</span></dt>
+              <dd>Their version of Rep is too old to receive plans. Ask them to update from the App Store or Google Play.</dd>
+              <dt><span class="pill">Done for the week</span></dt>
+              <dd>Every planned day is done.</dd>
+              <dt><span class="pill">Live</span></dt>
+              <dd>They're training right now. See <a href="#live">Watch live</a>.</dd>
+            </dl>
+            <p style="margin-top:0.5rem;">Pull down to refresh. Tap a client to open their page.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/clients.webp" width="780" height="800" loading="lazy" alt="Clients screen listing three clients: Maya Chen, live, 1 of 2 done this week, 1 missed; Jordan Reyes, 0 of 2 done, 2 missed; Sam Patel, no plan this week." />
+            <figcaption>Clients, sorted by who needs attention</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <h2>3 · Plan the week</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">3</span>Lay out their days</h3>
+            <p>A client's page opens on this week. Use the arrows to move between weeks, and tap <strong>+ Plan a workout</strong> on any day. Each planned day shows its status:</p>
+            <ul>
+              <li><strong>Draft</strong>: only you can see it.</li>
+              <li><strong>Published</strong>: it's on your client's phone.</li>
+              <li><strong>Done</strong>, <strong>Skipped</strong> or <strong>Missed</strong>: what happened on the day.</li>
+            </ul>
+            <p style="margin-top:0.5rem;">When you have drafts, a <strong>Publish</strong> button stays at the bottom of the screen (for example, "Publish 1 day"). Your client gets one notification when you publish, not one per day.</p>
+            <p class="sub-heading">Save time with 20 clients</p>
+            <ul>
+              <li><strong>Copy last week</strong>: in the ••• menu next to the week.</li>
+              <li><strong>Use a template</strong>: fill a day from one of your own saved workouts. If the day already has exercises, choose <strong>Replace exercises</strong> or <strong>Add to the end</strong>.</li>
+              <li><strong>Duplicate to other days</strong>: copy a day to any days up to 8 weeks ahead.</li>
+            </ul>
+            <p style="margin-top:0.5rem;">All three are in each day's ••• menu, along with <strong>Edit workout</strong> and <strong>Delete</strong>.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/client-week.webp" width="780" height="1688" loading="lazy" alt="A client's page: a Live now banner, the week of Nov 30 to Dec 6 with Upper A done, Lower A missed and Pull B as a draft, and a Publish 1 day button." />
+            <figcaption>A client's week: done, missed and a draft to publish</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>4 · Build a workout</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">4</span>Set the targets</h3>
+            <p>Give the day a title and, if you like, a coach note your client reads before starting. Add exercises from Rep's library, then set targets for each set:</p>
+            <ul>
+              <li><strong>Reps</strong>: a number, or tap <strong>Range</strong> for something like 8–10.</li>
+              <li><strong>Weight</strong> is in your client's unit (kg or lb), shown above the list.</li>
+              <li><strong>RPE</strong> is optional.</li>
+              <li>Hold a set number to make it a warm-up. Swipe a set left to delete it. <strong>Add set (copy last)</strong> repeats the previous set.</li>
+              <li>Rest time and a per-exercise note are under <strong>Rest &amp; note</strong>.</li>
+              <li>Hold an exercise to drag it into a new order.</li>
+            </ul>
+            <p style="margin-top:0.5rem;">Finish with <strong>Save draft</strong> or <strong>Save &amp; publish</strong>.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/plan-editor.webp" width="780" height="1688" loading="lazy" alt="Plan editor for Friday, Dec 4, for Maya Chen: title Pull B, a coach note field, two exercises with set summaries, and Save draft and Save and publish buttons." />
+            <figcaption>The plan editor, with weights in the client's unit</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="client-view">
+      <h2>5 · What your client sees</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">5</span>Your plan, on their workout screen</h3>
+            <p>On a planned day, a card from you sits at the top of your client's Workout tab, with your note and the exercises. They tap <strong>Start coach workout</strong>, and your targets show on each set as they log it, ahead of Rep's own suggestions.</p>
+            <ul>
+              <li><strong>Skip today</strong> tells you they won't train that day, so it isn't counted as missed.</li>
+              <li><strong>Coach's week</strong> shows them which days are done, skipped and still to come.</li>
+              <li>Published plans are kept on their phone, so they work without a signal in the gym.</li>
+            </ul>
+          </div>
+          <figure class="shot wide">
+            <img src="/assets/trainer-guide/client-coach-card.webp" width="724" height="712" loading="lazy" alt="The coach card on a client's Workout tab: From Sam Rivera, Upper A, a coach note, five exercises, Skip today and Start coach workout buttons, and the coach's week." />
+            <figcaption>The coach card on the client's Workout tab</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <h2>6 · Planned vs. done</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">6</span>Check what they actually lifted</h3>
+            <p>You get a notification when a client finishes a planned workout. Tap the done day on their page to compare your targets with what they logged, set by set. Each exercise gets one verdict:</p>
+            <ul>
+              <li><strong>Hit</strong>: every set on target.</li>
+              <li><strong>Under target reps</strong>, <strong>Fewer sets</strong> or <strong>Different weight</strong>: where it fell short or changed. Weights below target are marked "lighter".</li>
+              <li><strong>Skipped</strong>: not logged at all.</li>
+              <li><strong>Extra</strong>: something they added that wasn't in the plan.</li>
+            </ul>
+            <p style="margin-top:0.5rem;">New personal records are marked <strong>PR</strong>. <strong>Edit this day</strong> takes you straight to the plan if you want to adjust it. Further down their page, <strong>Recent workouts</strong> shows everything they've logged, including workouts they hid from friends.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/planned-vs-done.webp" width="780" height="1688" loading="lazy" alt="Planned vs. done sheet for Upper A on Mon, Nov 30, 1 of 4 on target: bench press under target reps with a PR, rows hit, military press fewer sets and lighter, band pull-apart skipped, face pull extra." />
+            <figcaption>Targets and logged sets side by side</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="live">
+      <h2>7 · Watch live</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">7</span>Follow a workout as it happens</h3>
+            <p>While a client trains, their page shows a <strong>Live now</strong> banner and their row in Clients shows <strong>Live</strong>. Tap it to see each set as they log it, with the exercise they're on marked <strong>Now</strong>. It's handy for remote check-ins or when you're coaching two people on the floor at once.</p>
+            <p style="margin-top:0.5rem;">Live sharing is on by default. Clients can turn it off in Settings → Trainer → <strong>Share live workouts</strong>.</p>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/live.webp" width="780" height="860" loading="lazy" alt="Live view of Maya's Upper A workout, 23 minutes in: four bench press sets done and two rows sets, with Bent Over Barbell Row marked Now." />
+            <figcaption>A client's workout, updating as they log</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <h2>8 · Log a session for them</h2>
+      <div class="card">
+        <div class="content-row step">
+          <div class="step-text">
+            <h3><span class="step-num">8</span>Training in person? Log it on your phone</h3>
+            <p>Tap <strong>Log session</strong> at the top of a client's page. To start from a planned day, use that day's ••• → <strong>Log this session</strong> instead; its exercises and targets are filled in for you.</p>
+            <ul>
+              <li>Tap the circle on each set they did, and adjust reps or weight as you go. Only ticked sets are sent.</li>
+              <li>Tap <strong>Send</strong> (for example, "Send 4 sets to Jordan").</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img src="/assets/trainer-guide/log-session.webp" width="780" height="1688" loading="lazy" alt="Log session for Jordan Reyes: four Barbell Squat sets ticked in lbs, two Romanian Deadlift sets not yet ticked, and a Send 4 sets to Jordan button." />
+            <figcaption>Tick sets as they happen, then send</figcaption>
+          </figure>
+        </div>
+        <div class="content-row step">
+          <div class="step-text">
+            <h3>Your client decides what goes in their history</h3>
+            <p>Your client gets a notification and a card on their Workout tab. <strong>Add to history</strong> saves the session as their own workout; <strong>Decline</strong> discards it. Until they add it, you can take it back from their page.</p>
+          </div>
+          <figure class="shot wide">
+            <img src="/assets/trainer-guide/client-logged-card.webp" width="724" height="354" loading="lazy" alt="Card on a client's Workout tab: Sam Rivera logged a session for you, Upper A (with Sam), with Decline and Add to history buttons." />
+            <figcaption>What your client sees after you send</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>9 · Privacy &amp; disconnecting</h2>
+      <div class="card">
+        <div class="content-row">
+          <h3>What you can see</h3>
+          <p>Only what your client agreed to on the invite screen:</p>
+          <ul>
+            <li>All their workouts and sets, including ones hidden from friends</li>
+            <li>Their goal, training age and days per week</li>
+            <li>Their units, injuries and body stats</li>
+          </ul>
+          <p style="margin-top:0.4rem;">You never see their email address.</p>
+        </div>
+        <div class="content-row">
+          <h3>Ending the connection</h3>
+          <p>Either side can end it at any time. Clients go to Settings → Trainer → <strong>Disconnect from</strong> your name. Trainers go to Clients, tap ••• on the client and choose <strong>Remove client</strong>. Your plans and the sessions you logged for that client are then deleted. Workouts they already added to their history stay theirs.</p>
+          <div class="callout info">
+            <p>Rep doesn't verify trainer credentials. See our <a href="/tos.html" style="color:var(--accent-text);">Terms of Service</a> and <a href="/privacy.html" style="color:var(--accent-text);">Privacy Policy</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Questions</h2>
+    <div class="card">
+      <div class="contact-row">
+        <div class="contact-row-left">
+          <strong>Coaching on Rep?</strong>
+          <p>Tell us what would make it work better for you and your clients.</p>
+        </div>
+        <a class="btn" href="mailto:rep.app.dev@gmail.com?subject=Rep%20trainer%20feedback">Email us ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- partial:info-footer -->
+<!-- Generated from partials/info-footer.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<footer>
+  Rep — The Workout App &nbsp;·&nbsp;
+  <a href="/">Home</a> &nbsp;·&nbsp;
+  <a href="/top.html">Top Exercises</a> &nbsp;·&nbsp;
+  <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
+  <a href="/trainer-guide.html">Trainer Guide</a> &nbsp;·&nbsp;
+  <a href="/changelog.html">What's New</a> &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="/tos.html">Terms of Service</a> &nbsp;·&nbsp;
+  <a href="/community-guidelines.html">Community Guidelines</a> &nbsp;·&nbsp;
+  <a href="/delete-account.html">Delete Account</a> &nbsp;·&nbsp;
+  Questions? <a href="mailto:rep.app.dev@gmail.com">rep.app.dev@gmail.com</a>
+</footer>
+<!-- /partial:info-footer -->
+  <script src="/assets/store-links.js"></script>
+  <script src="/assets/site-nav.js"></script>
+</body>
+</html>
