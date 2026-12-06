@@ -26,7 +26,7 @@ Each page holds marker comments; everything between them is overwritten by the b
 | `info-header`, `info-footer`, `info-chrome-css` | every other page (FAQ, legal, changelog, invite, 404) |
 
 `active=KEY` marks the nav link with `data-nav="KEY"` as the current page
-(`features`, `top`, `faq`, `privacy`). All links in partials are root-relative
+(`features`, `top`, `trainers`, `faq`, `privacy`). All links in partials are root-relative
 (`/faq.html`) because `404.html` is served at arbitrary paths.
 
 ## Icons
