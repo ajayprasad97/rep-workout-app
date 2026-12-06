@@ -384,7 +384,7 @@
   <main>
     <div class="page-heading">
       <h1>Privacy Policy</h1>
-      <p>Effective Date: April 19, 2026 &nbsp;·&nbsp; Last Updated: June 6, 2026</p>
+      <p>Effective Date: April 19, 2026 &nbsp;·&nbsp; Last Updated: December 6, 2026</p>
     </div>
 
     <div class="overview">
@@ -436,7 +436,7 @@
       </div>
       <div class="content-row">
         <h3>Social Interactions</h3>
-        <p>If you use the social feed, we collect workout posts you share, likes and comments you make, and the users you follow and who follow you. Trainer–athlete relationships are also stored if you use the trainer role.</p>
+        <p>If you use the social feed, we collect workout posts you share, likes and comments you make, and the users you follow and who follow you. If you connect with a trainer, or coach clients as a trainer, we also store that connection, the workout plans the trainer sends, and the sessions they log for the client.</p>
       </div>
       <div class="content-row">
         <h3>Technical and Usage Data</h3>
@@ -469,7 +469,7 @@
             <tr><td>Workout history display</td><td>Workout data (stored on-device)</td></tr>
             <tr><td>Social feed</td><td>Posts, likes, comments, follow relationships</td></tr>
             <tr><td>Product improvement and recommendations</td><td>Anonymised, aggregated workout activity (exercise names, muscle groups, sets, reps — <strong>no health data, no body stats, no personal identifiers</strong>)</td></tr>
-            <tr><td>Trainer–athlete collaboration</td><td>Role, client list, shared workout history</td></tr>
+            <tr><td>Trainer–client coaching</td><td>The trainer–client connection, workout plans the trainer sends, sessions they log for the client, and, while live sharing is on, the workout the client is doing right now</td></tr>
             <tr><td>Writing workouts to Apple Health / Health Connect</td><td>Workout start/end time, activity type, calorie estimate — written to your device's health platform only</td></tr>
             <tr><td>Syncing across your devices</td><td>Workout metadata, sets, social data — health platform data is excluded from sync</td></tr>
           </tbody>
@@ -512,7 +512,7 @@
         <ul style="margin-top:0.4rem;">
           <li><strong>Firebase/Google</strong> — as the infrastructure provider described above.</li>
           <li><strong>Other users you interact with</strong> — your display name and posts you explicitly share are visible to other Rep users in the social feed. Likes and comments are attributed to your display name.</li>
-          <li><strong>Your trainer</strong> — if you add a trainer (or are added as a client), that trainer can view your recent workout history in-app. You can remove a trainer at any time.</li>
+          <li><strong>Your trainer</strong> — if you connect to a trainer by accepting their invite, that trainer can see all of your workouts and sets (including ones hidden from friends), your goal, training age, days per week, units, injuries and body stats. They can also send you workout plans and log sessions for you, which you choose to add to your history. While you train, they can follow your workout live; you can turn this off in Settings → Trainer → Share live workouts. Your trainer never sees your email address. You can disconnect at any time in Settings, which removes their access straight away and deletes their plans and the sessions they logged for you.</li>
           <li><strong>Legal requirements</strong> — if required by law, court order, or to protect the rights, property, or safety of users or the public.</li>
         </ul>
       </div>
@@ -534,7 +534,7 @@
         <p>You can delete your account at any time from the Profile screen. This permanently deletes:</p>
         <ul style="margin-top:0.4rem;">
           <li>Your Firebase Authentication account.</li>
-          <li>All Firestore data (posts, likes, comments, follow relationships, trainer connections).</li>
+          <li>All Firestore data (posts, likes, comments, follow relationships, trainer connections, and the plans and sessions shared through them).</li>
           <li>The local SQLite database on your device.</li>
         </ul>
         <p style="margin-top:0.4rem;">Deletion is permanent and cannot be undone. Residual copies in Firebase automated backups are purged within 30 days.</p>
