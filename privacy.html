@@ -391,6 +391,10 @@
       <strong>Plain-language summary:</strong> We collect only what the app needs to work. We do not sell your data, show ads, or share your information with marketers. Your workout data stays on your device and syncs securely to Firebase (Google). You can delete everything at any time.
     </div>
 
+    <div class="info-note" style="margin-bottom:1.25rem;">
+      Rep is operated by <strong>Vedha Viyash</strong> ("we", "us"), who is the data controller for the personal data described here. Contact: <a href="mailto:rep.app.dev@gmail.com" style="color:var(--accent-text);">rep.app.dev@gmail.com</a>.
+    </div>
+
     <!-- 1. Information We Collect -->
     <h2>1. Information We Collect</h2>
     <div class="card">
@@ -399,8 +403,9 @@
         <p>When you create an account we collect:</p>
         <ul>
           <li><strong>Email address</strong> — used to sign in via Firebase Authentication.</li>
-          <li><strong>Display name</strong> — shown on your profile and in the social feed.</li>
+          <li><strong>Display name and @username</strong> — shown on your profile, in the social feed and in search.</li>
         </ul>
+        <p style="margin-top:0.4rem;">If you sign in with Apple or Google, we receive the name and email address that service shares with us. Apple lets you hide your real email address.</p>
         <p style="margin-top:0.4rem;">We do not collect your legal name, phone number, or payment information.</p>
       </div>
       <div class="content-row">
@@ -436,12 +441,16 @@
       </div>
       <div class="content-row">
         <h3>Social Interactions</h3>
-        <p>If you use the social feed, we collect workout posts you share, likes and comments you make, and the users you follow and who follow you. If you connect with a trainer, or coach clients as a trainer, we also store that connection, the workout plans the trainer sends, and the sessions they log for the client.</p>
+        <p>If you use the social feed, we collect workout posts you share, likes and comments you make, and the users you follow and who follow you. If you join groups, challenges or pacts, we store your membership and your progress in them. If you connect with a trainer, or coach clients as a trainer, we also store that connection, the workout plans the trainer sends, and the sessions they log for the client.</p>
       </div>
       <div class="content-row">
         <h3>Technical and Usage Data</h3>
-        <p>We do not operate third-party analytics pipelines. Firebase (our infrastructure provider) may collect limited technical information as described in their own privacy policy (see Section 3.2). This can include device type, operating system version, and crash reports.</p>
-        <p style="margin-top:0.4rem;">We also collect anonymised, aggregated workout activity data (exercise names, muscle groups, sets, and repetitions) to improve workout recommendations. This analysis is performed on data that has been stripped of all identifying information — it cannot be traced back to you individually. You can opt out of this at any time from the app's Settings screen.</p>
+        <p>Firebase (our infrastructure provider) may collect limited technical information as described in its own privacy policy (see Section 3). This can include device type, operating system version, and crash reports.</p>
+        <p style="margin-top:0.4rem;">If you turn on notifications, we store your device's push notification token so we can send them. Only our servers can read it.</p>
+        <p style="margin-top:0.4rem;">If you report a problem with an exercise or submit a custom exercise for review, we store the report or submission with your account.</p>
+        <h3 style="margin-top:0.9rem;">App analytics (Google Analytics for Firebase)</h3>
+        <p>To learn which features people use, the app sends usage events to Google Analytics for Firebase: for example, that you started or finished a workout, logged a set, liked a post or published a plan as a trainer, and which screens you open. Events carry internal IDs and counts, such as a workout's number in the app or how many exercises a plan has. They never include your name, email address, weights, reps, health platform data or body stats. Google adds identifiers for the app installation and device, so this data is pseudonymous, not anonymous. Google processes it under its own <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);">privacy terms</a>.</p>
+        <p style="margin-top:0.4rem;">If you are in the EEA, the UK or Switzerland, analytics stays off until you choose <strong>Allow</strong> when the app asks. Everywhere else it is on unless you turn it off. You can change your choice at any time in <strong>Settings → Privacy → Help improve the app</strong>.</p>
       </div>
       <div class="content-row">
         <h3>Location Data</h3>
@@ -468,7 +477,8 @@
             <tr><td>Deload week detection &amp; split cycling</td><td>Workout dates, cycle week counter</td></tr>
             <tr><td>Workout history display</td><td>Workout data (stored on-device)</td></tr>
             <tr><td>Social feed</td><td>Posts, likes, comments, follow relationships</td></tr>
-            <tr><td>Product improvement and recommendations</td><td>Anonymised, aggregated workout activity (exercise names, muscle groups, sets, reps — <strong>no health data, no body stats, no personal identifiers</strong>)</td></tr>
+            <tr><td>Product improvement (app analytics)</td><td>App usage events and screen views sent to Google Analytics for Firebase, with Google's installation and device identifiers — <strong>no names, emails, weights, reps, health data or body stats</strong>. Off until you allow it in the EEA, UK and Switzerland.</td></tr>
+            <tr><td>Notifications</td><td>Your device's push notification token</td></tr>
             <tr><td>Trainer–client coaching</td><td>The trainer–client connection, workout plans the trainer sends, sessions they log for the client, and, while live sharing is on, the workout the client is doing right now</td></tr>
             <tr><td>Writing workouts to Apple Health / Health Connect</td><td>Workout start/end time, activity type, calorie estimate — written to your device's health platform only</td></tr>
             <tr><td>Syncing across your devices</td><td>Workout metadata, sets, social data — health platform data is excluded from sync</td></tr>
@@ -527,11 +537,11 @@
       </div>
       <div class="content-row">
         <h3>Analytics Opt-Out</h3>
-        <p>You can opt out of anonymised analytics at any time from the app's <strong>Settings</strong> screen under "Privacy". Opting out prevents your workout activity from being included in aggregate product improvement analysis. Your core workout tracking and social features are not affected.</p>
+        <p>You can turn app analytics off (or on) at any time in <strong>Settings → Privacy → Help improve the app</strong>. When it's off, the app stops sending usage events to Google Analytics for Firebase. Your workout tracking, social features and notifications are not affected. In the EEA, the UK and Switzerland, analytics is off until you allow it.</p>
       </div>
       <div class="content-row">
         <h3>Account and Data Deletion</h3>
-        <p>You can delete your account at any time from the Profile screen. This permanently deletes:</p>
+        <p>You can delete your account at any time from <strong>Settings → Delete account</strong>. This permanently deletes:</p>
         <ul style="margin-top:0.4rem;">
           <li>Your Firebase Authentication account.</li>
           <li>All Firestore data (posts, likes, comments, follow relationships, trainer connections, and the plans and sessions shared through them).</li>
@@ -546,7 +556,13 @@
       </div>
       <div class="content-row">
         <h3>European Residents (GDPR)</h3>
-        <p>If you are in the EEA, UK, or Switzerland, you have rights under the GDPR including: access, rectification, erasure, restriction, objection, and data portability. Our lawful basis for processing is contract performance and legitimate interests. Contact <a href="mailto:rep.app.dev@gmail.com">rep.app.dev@gmail.com</a> to exercise these rights.</p>
+        <p>If you are in the EEA, UK, or Switzerland, you have rights under the GDPR including: access, rectification, erasure, restriction, objection, and data portability. Our lawful bases are:</p>
+        <ul style="margin-top:0.4rem;">
+          <li><strong>Contract</strong> — to provide the app and the features you use (your account, workouts, sync, social features).</li>
+          <li><strong>Consent</strong> — for app analytics, and for sharing your data with a trainer you connect with. That includes injuries you entered, which is health data, so we rely on your explicit consent when you tap Connect. You can withdraw consent at any time (Settings → Privacy, or disconnect your trainer in Settings → Trainer) without affecting processing before you withdrew it.</li>
+          <li><strong>Legitimate interests</strong> — to keep the service secure and prevent abuse.</li>
+        </ul>
+        <p style="margin-top:0.4rem;">Contact <a href="mailto:rep.app.dev@gmail.com">rep.app.dev@gmail.com</a> to exercise these rights. You also have the right to complain to your local data protection authority (in the UK, the Information Commissioner's Office).</p>
       </div>
     </div>
 
@@ -578,7 +594,7 @@
       <p><strong>Rep is not directed to children under 13.</strong> We do not knowingly collect personal information from children under 13. If you believe your child has provided us with personal data, contact us at <a href="mailto:rep.app.dev@gmail.com">rep.app.dev@gmail.com</a> and we will delete that information promptly in compliance with COPPA.</p>
     </div>
     <div class="info-note">
-      Users aged 13–17 should review this policy with a parent or guardian before creating an account.
+      Users aged 13–17 should review this policy with a parent or guardian before creating an account. In the EEA and the UK, if you are under the age at which your country lets you consent to online services yourself (between 13 and 16), ask a parent or guardian before you allow analytics or connect with a trainer.
     </div>
 
     <!-- 9. Changes to This Policy -->
