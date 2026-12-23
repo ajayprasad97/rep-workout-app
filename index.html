@@ -649,6 +649,49 @@
     }
     .ad-equip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
 
+    /* ── Apple Watch ── */
+    #watch {
+      padding: 96px 8%;
+      border-top: 1px solid var(--border);
+    }
+    #watch .section-title { margin-bottom: 1rem; }
+    .watch-lede {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      max-width: 56ch;
+      margin-bottom: 3rem;
+    }
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem 2rem;
+    }
+    .watch-item { text-align: center; }
+    .watch-item img {
+      display: block;
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 18px 24px rgba(62,40,25,0.2));
+    }
+    .watch-item h3 {
+      font-size: 1.1rem;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+    .watch-item p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+      max-width: 28ch;
+      margin: 0 auto;
+    }
+
     /* ── Cards ── */
     #cards {
       padding: 96px 8%;
@@ -876,6 +919,7 @@
       .adaptive-grid { grid-template-columns: repeat(2, 1fr); }
       .ad-card, .ad-card.wide { grid-column: span 1; }
       .ad-card:first-child { grid-column: span 2; }
+      .watch-grid { grid-template-columns: repeat(2, 1fr); }
       .cta-inner { flex-direction: column; }
       .cta-content { text-align: center; }
       .cta-btns { align-items: center; }
@@ -886,8 +930,9 @@
       .adaptive-grid { grid-template-columns: 1fr; }
       .ad-card:first-child { grid-column: span 1; }
       .ad-days .ad-day:nth-child(3) { display: none; }
+      .watch-grid { gap: 2.25rem 1rem; }
       #hero { padding: 100px 5% 60px; }
-      #features, #adaptive, #cards, #cta { padding-left: 5%; padding-right: 5%; }
+      #features, #adaptive, #watch, #cards, #cta { padding-left: 5%; padding-right: 5%; }
       .phone-frame { width: 220px; }
       footer { grid-template-columns: 1fr; padding: 2.5rem 5%; }
     }
@@ -1145,6 +1190,44 @@
         <p>Workouts only use the equipment in your space and fit the time you’ve set. They skip stretches and drills that don’t belong in a strength session, unless you log them yourself.</p>
       </div>
     </article>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ APPLE WATCH ═══ -->
+<section id="watch">
+  <div class="reveal-up">
+    <p class="section-eyebrow">New: Apple Watch</p>
+    <h2 class="section-title">Leave your phone in your bag</h2>
+    <p class="watch-lede">Load a workout on your iPhone, then run it from your wrist. If your phone isn’t nearby, your watch keeps logging and syncs when it’s back.</p>
+  </div>
+
+  <div class="watch-grid">
+
+    <div class="watch-item reveal-up">
+      <img src="assets/watch/log.webp" width="640" height="1037" alt="Rep on Apple Watch: logging set 3 of 4 of Barbell Bench Press, 8 reps at 185 lb" loading="lazy" decoding="async">
+      <h3>Log sets from your wrist</h3>
+      <p>Reps and weight are filled in from your last session. Adjust them if you need to, then tap Log set.</p>
+    </div>
+
+    <div class="watch-item reveal-up">
+      <img src="assets/watch/pr.webp" width="640" height="1037" alt="Rep on Apple Watch: a new personal record, 8 reps at 195 lb, estimated one-rep max 247 lb" loading="lazy" decoding="async">
+      <h3>See your PRs right away</h3>
+      <p>Hit a new best and your watch shows it, with your estimated one-rep max.</p>
+    </div>
+
+    <div class="watch-item reveal-up">
+      <img src="assets/watch/rest.webp" width="640" height="1037" alt="Rep on Apple Watch: rest timer with 1:18 left, and buttons to add 30 seconds or skip" loading="lazy" decoding="async">
+      <h3>Rest timer built in</h3>
+      <p>The timer starts after each set. Add 30 seconds or skip it.</p>
+    </div>
+
+    <div class="watch-item reveal-up">
+      <img src="assets/watch/finished.webp" width="640" height="1037" alt="Rep on Apple Watch: finished Push workout, 52 minutes, 16 sets, 2 PRs, 128 average heart rate" loading="lazy" decoding="async">
+      <h3>Finish with the full picture</h3>
+      <p>Time, sets, PRs and average heart rate, as soon as you’re done.</p>
+    </div>
 
   </div>
 </section>
