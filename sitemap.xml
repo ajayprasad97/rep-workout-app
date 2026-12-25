@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://repworkout.app/</loc></url>
-  <url><loc>https://repworkout.app/top.html</loc></url>
-  <url><loc>https://repworkout.app/faq</loc></url>
+  <url><loc>https://repworkout.app/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://repworkout.app/switch-from-strong-hevy-fitbod</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://repworkout.app/top.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://repworkout.app/faq</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://repworkout.app/trainer-guide</loc></url>
-  <url><loc>https://repworkout.app/changelog</loc></url>
+  <url><loc>https://repworkout.app/changelog</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://repworkout.app/privacy</loc></url>
   <url><loc>https://repworkout.app/tos</loc></url>
   <url><loc>https://repworkout.app/community-guidelines</loc></url>
   <url><loc>https://repworkout.app/delete-account</loc></url>
-  <url><loc>https://repworkout.app/invite/</loc></url>
 </urlset>
