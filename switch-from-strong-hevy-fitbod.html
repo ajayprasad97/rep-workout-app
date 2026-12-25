@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Switch from Strong, Hevy or Fitbod to Rep: Import Your Workouts</title>
+  <meta name="description" content="Move your workout history from Strong, Hevy or Fitbod to Rep with a CSV file. Steps for each app, what comes across, and what to check first." />
+  <link rel="canonical" href="https://repworkout.app/switch-from-strong-hevy-fitbod" />
+  <meta name="apple-itunes-app" content="app-id=6765540272" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F7EEDC" />
+  <meta property="og:title" content="Switch from Strong, Hevy or Fitbod to Rep: Import Your Workouts" />
+  <meta property="og:description" content="Move your workout history from Strong, Hevy or Fitbod to Rep with a CSV file. Steps for each app, what comes across, and what to check first." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://repworkout.app/switch-from-strong-hevy-fitbod" />
+  <meta property="og:site_name" content="Rep — The Workout App" />
+  <meta property="og:image" content="https://repworkout.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rep app — Train smarter. Progress faster." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://repworkout.app/assets/og-image.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Sand & Clay theme ── */
+    :root {
+      --bg:            #F7EEDC;
+      --surface:       #FCF6E9;
+      --surface-alt:   #EDDFC4;
+      --surface-muted: #F1E5CB;
+      --text:          #3E2819;
+      --text-sub:      #735440;
+      --text-muted:    #7A5D44;
+      --text-on-accent:#FFFFFF;
+      --border:        #DFD0B4;
+      --divider:       rgba(62,40,25,0.09);
+      --accent:        #AD5936;
+      --accent-fg:     #FFFFFF;
+      --accent-muted:  rgba(184,96,60,0.14);
+      --accent-text:   #934A2C;
+      --danger-bg:     rgba(185,74,63,0.12);
+      --danger-text:   #8F3528;
+      --info-bg:       rgba(62,40,25,0.06);
+      --warn-bg:       rgba(185,74,63,0.09);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Main layout ── */
+    main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    /* ── Page heading ── */
+    .page-heading {
+      margin-bottom: 1.75rem;
+    }
+    .page-heading h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .page-heading p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* ── Section heading (h2) ── */
+    h2 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      margin-top: 2rem;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Content rows inside cards ── */
+    .content-row {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .content-row:last-child { border-bottom: none; }
+    .content-row h3 {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .content-row p,
+    .content-row ul,
+    .content-row ol {
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .content-row ul,
+    .content-row ol {
+      padding-left: 1.1rem;
+      margin-top: 0.3rem;
+    }
+    .content-row li { margin-bottom: 0.25rem; }
+    .content-row li strong { color: var(--text); font-weight: 500; }
+    .content-row a { color: var(--accent-text); text-decoration: none; }
+    .content-row a:hover { text-decoration: underline; }
+    .content-row code {
+      background: var(--surface-alt);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.78rem;
+      color: var(--accent-text);
+      font-family: 'SF Mono', 'Fira Mono', monospace;
+    }
+    .content-row .sub-heading {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin-top: 0.6rem;
+    }
+    .callout.info {
+      background: var(--info-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid #735440;
+    }
+    .callout.note {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+    .callout p { margin: 0; }
+    .callout strong { color: var(--text); font-weight: 500; }
+
+    /* ── Contact box ── */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .contact-row-left strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .contact-row-left p {
+      font-size: 0.81rem;
+      color: var(--text-sub);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+
+    @media (max-width: 480px) {
+      .contact-row { flex-direction: column; align-items: flex-start; }
+      main { padding: 1.5rem 1rem 2.5rem; }
+    }
+
+    /* ── Page entrance & cross-page transitions ── */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.28s; }
+    header { view-transition-name: site-header; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    }
+    @keyframes page-enter {
+      from { opacity: 0; transform: translateY(14px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition { navigation: none; }
+    }
+  
+    /* Keyboard focus ring (mouse clicks don't trigger :focus-visible) */
+    :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+  <!-- partial:info-chrome-css -->
+<!-- Generated from partials/info-chrome-css.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<style>
+  /* Shared header, mobile menu, footer and icon styles for the info pages. */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+  }
+  .header-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; flex-shrink: 0; }
+  .header-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+  .site-nav { display: flex; align-items: center; gap: 0.15rem; }
+  .site-nav-link { padding: 6px 11px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-sub); text-decoration: none; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .site-nav-link:hover, .site-nav-link[aria-current="page"] { color: var(--text); background: var(--surface-muted); }
+  .btn-join { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem; padding: 7px 18px; border-radius: 50px; background: var(--accent); color: var(--accent-fg); font-size: 0.82rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: opacity 0.2s; }
+  .btn-join:hover { opacity: 0.85; }
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 6px;
+    margin: -6px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 0;
+    flex-shrink: 0;
+  }
+  .menu-btn .menu-icon-close, .menu-btn[aria-expanded="true"] .menu-icon-open { display: none; }
+  .menu-btn[aria-expanded="true"] .menu-icon-close { display: block; }
+  @media (max-width: 680px) {
+    .menu-btn { display: flex; }
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 5% 1rem;
+      box-shadow: 0 8px 20px rgba(62,40,25,0.1);
+    }
+    .site-nav.open { display: flex; }
+    .site-nav-link { padding: 10px 12px; }
+    .btn-join { margin: 0.4rem 0 0.2rem; align-self: flex-start; }
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  footer a { color: var(--accent-text); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+</style>
+<!-- /partial:info-chrome-css -->
+</head>
+<body>
+
+  <!-- partial:info-header -->
+<!-- Generated from partials/info-header.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<header>
+  <a href="/" class="header-logo">
+    <img src="/assets/icon.png" alt="" width="32" height="32" style="border-radius:8px;display:block;" />
+    <span class="header-title">Rep</span>
+  </a>
+  <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+    <svg class="icon menu-icon-open" data-icon="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
+    <svg class="icon menu-icon-close" data-icon="x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+  </button>
+  <nav class="site-nav" id="site-nav">
+    <a href="/#features" class="site-nav-link" data-nav="features">Features</a>
+    <a href="/top.html" class="site-nav-link" data-nav="top">Top Exercises</a>
+    <a href="/trainer-guide.html" class="site-nav-link" data-nav="trainers">For Trainers</a>
+    <a href="/faq.html" class="site-nav-link" data-nav="faq">FAQ</a>
+    <a href="/privacy.html" class="site-nav-link" data-nav="privacy">Privacy</a>
+    <a class="btn-join" data-store-primary data-store-short href="https://apps.apple.com/us/app/rep-the-workout-app/id6765540272" target="_blank" rel="noopener noreferrer">
+      <span data-store-icon><svg class="icon" data-icon="apple" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></span> Download
+    </a>
+  </nav>
+</header>
+<!-- /partial:info-header -->
+
+  <main>
+    <div class="page-heading">
+      <h1>Switch from Strong, Hevy or Fitbod</h1>
+      <p>Bring your workout history to Rep, so your next session starts from what you already lift. Rep is free, with no ads, and it stays free for everyone who joins now.</p>
+    </div>
+
+    <h2>Step 1 · Export from your current app</h2>
+    <div class="card">
+      <div class="content-row">
+        <h3>From Strong</h3>
+        <ol>
+          <li>In Strong, open <strong>Settings</strong>.</li>
+          <li>Tap <strong>Export Strong Data</strong> on iPhone, or <strong>Export Data</strong> on Android.</li>
+          <li>Save the CSV file to your phone.</li>
+        </ol>
+        <p>Strong's own guide: <a href="https://help.strongapp.io/article/235-export-workout-data" target="_blank" rel="noopener noreferrer">Can I export my workout data?</a></p>
+      </div>
+      <div class="content-row">
+        <h3>From Hevy</h3>
+        <ol>
+          <li>In Hevy, go to <strong>Profile → Settings → Export &amp; Import Data</strong>.</li>
+          <li>Tap <strong>Export Data</strong>, then <strong>Export Workouts</strong>.</li>
+          <li>Save the CSV file to your phone.</li>
+        </ol>
+        <p>Hevy's own guide: <a href="https://help.hevyapp.com/hc/en-us/articles/38001424401943-How-to-Import-Strong-App-CSV-Files-and-Export-Your-Data-in-Hevy" target="_blank" rel="noopener noreferrer">Export your data in Hevy</a></p>
+      </div>
+      <div class="content-row">
+        <h3>From Fitbod</h3>
+        <ol>
+          <li>On iPhone, open the <strong>Log</strong> tab in Fitbod and look for <strong>Export</strong> in its menu or settings. The exact spot depends on your version.</li>
+          <li>Save the CSV file to your phone.</li>
+        </ol>
+        <p>On Android, or if you can't find it, ask Fitbod's support team for a CSV of your workout history.</p>
+      </div>
+    </div>
+
+    <h2>Step 2 · Import into Rep</h2>
+    <div class="card">
+      <div class="content-row">
+        <h3>Open the file in Rep</h3>
+        <ol>
+          <li><a href="/get/">Download Rep</a> and set up your profile.</li>
+          <li>Check that Rep uses the same unit (lbs or kg) as your old app, in <strong>Settings → Units &amp; week</strong>.</li>
+          <li>Go to <strong>Settings → Data &amp; backup</strong> and tap <strong>Import workouts (CSV)</strong>.</li>
+          <li>Pick your file. Rep works out which app it came from.</li>
+        </ol>
+        <p>Imported the same file twice? Rep skips workouts it already has.</p>
+      </div>
+    </div>
+
+    <h2>What comes across</h2>
+    <div class="card">
+      <div class="content-row">
+        <h3>Your history</h3>
+        <ul>
+          <li>Workouts with their dates, exercises, sets, reps and weights</li>
+          <li>Personal records, worked out from your imported sets</li>
+          <li>Exercises Rep doesn't have yet, added to My Exercises</li>
+          <li>From Strong and Hevy, your named workouts can also be saved as templates</li>
+        </ul>
+      </div>
+      <div class="content-row">
+        <h3>What doesn't</h3>
+        <p>Photos, body measurements and social posts stay in your old app. Keep your export file and your old account until you've checked that everything looks right.</p>
+      </div>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="card">
+      <div class="content-row">
+        <h3>My file won't import. What should I do?</h3>
+        <p>Use the original file, without opening and re-saving it in a spreadsheet. If your old app isn't in English, switch it to English and export again. Still stuck? <a href="mailto:rep.app.dev@gmail.com">Email us</a> and we'll help.</p>
+      </div>
+      <div class="content-row">
+        <h3>Can I take my data out of Rep later?</h3>
+        <p>Yes. <strong>Settings → Data &amp; backup → Export backup (CSV)</strong> saves your full workout history.</p>
+      </div>
+      <div class="content-row">
+        <h3>How does Rep compare?</h3>
+        <p>See the <a href="/#comparison">comparison with Hevy, Strong and Fitbod</a>.</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--text-muted);">Steps for other apps come from published guides as of December 2026 and may change. Strong, Hevy and Fitbod are trademarks of their owners. Rep isn't affiliated with them.</p>
+  </main>
+
+  <!-- partial:info-footer -->
+<!-- Generated from partials/info-footer.html by scripts/build.mjs. Edit the partial, not this copy. -->
+<footer>
+  Rep — The Workout App &nbsp;·&nbsp;
+  <a href="/">Home</a> &nbsp;·&nbsp;
+  <a href="/top.html">Top Exercises</a> &nbsp;·&nbsp;
+  <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
+  <a href="/switch-from-strong-hevy-fitbod.html">Switch to Rep</a> &nbsp;·&nbsp;
+  <a href="/trainer-guide.html">Trainer Guide</a> &nbsp;·&nbsp;
+  <a href="/changelog.html">What's New</a> &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="/tos.html">Terms of Service</a> &nbsp;·&nbsp;
+  <a href="/community-guidelines.html">Community Guidelines</a> &nbsp;·&nbsp;
+  <a href="/delete-account.html">Delete Account</a> &nbsp;·&nbsp;
+  Questions? <a href="mailto:rep.app.dev@gmail.com">rep.app.dev@gmail.com</a>
+</footer>
+<!-- /partial:info-footer -->
+
+<script src="assets/store-links.js"></script>
+<script src="assets/site-nav.js"></script>
+</body>
+</html>
