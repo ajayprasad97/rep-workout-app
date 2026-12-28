@@ -8,8 +8,8 @@ in place, and CI (`.github/workflows/check.yml`) fails if a page is out of date.
 npm ci            # once: installs the Lucide icon set
 npm run build     # after any edit: refresh partials + icons in every page
 npm run check     # what CI runs
-python3 -m http.server 8000   # preview at http://localhost:8000 (links are root-relative,
-                              # so opening files directly via file:// won't navigate)
+npx serve -l 8000 .   # preview at http://localhost:8000 (needs a server that resolves /faq to
+                      # faq.html like GitHub Pages does; python's http.server and file:// don't)
 ```
 
 ## Shared header and footer — edit `partials/`, not the pages
@@ -27,7 +27,11 @@ Each page holds marker comments; everything between them is overwritten by the b
 
 `active=KEY` marks the nav link with `data-nav="KEY"` as the current page
 (`features`, `top`, `trainers`, `faq`, `privacy`). All links in partials are root-relative
-(`/faq.html`) because `404.html` is served at arbitrary paths.
+(`/faq`) because `404.html` is served at arbitrary paths.
+
+Link to each page by its canonical URL: no `.html` (`/faq`, `/privacy`), except `/top.html`,
+whose canonical keeps the extension. GitHub Pages serves both forms, so links, `rel="canonical"`,
+`og:url` and `sitemap.xml` must agree or Google crawls the duplicates.
 
 ## Icons
 
